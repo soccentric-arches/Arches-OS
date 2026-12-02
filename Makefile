@@ -3,7 +3,7 @@
 # =============================================================================
 
 # --- Image names -------------------------------------------------------------
-.DEFAULT_GOAL := help
+.DEFAULT_GOAL := all
 
 KAS_IMAGE        ?= arches-kas:latest
 SDK_IMAGE        ?= arches-sdk:latest
@@ -125,8 +125,7 @@ _ESDK_IMAGE_TAG  := $(lastword  $(subst :, ,$(ESDK_IMAGE)))
         clean clean-build clean-docker clean-all \
 		check-board completion help lint test validate
 
-all: help
-
+all: build
 # -----------------------------------------------------------------------------
 # kas-container helper script
 # -----------------------------------------------------------------------------
