@@ -15,7 +15,7 @@ repos:
   arches-instrumentation:
     url: https://github.com/soccentric-arches/Arches-Instrumentation.git
     branch: master
-    commit: 8474d216e5b9e73017a09b7a7bff162f35f19175
+    commit: dd199a4c3f4299f3de76a1b6af6ca5ec88ffd940
     path: layers/arches-instrumentation
     layers:
       yocto:
