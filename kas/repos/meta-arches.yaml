@@ -4,7 +4,7 @@ header:
 repos:
   meta-arches:
     url: https://github.com/soccentric-arches/meta-arches.git
-    branch: develop
+    branch: master
     commit: 3569597731eefe5aac391afed26e395abc1dc323
     path: meta/meta-arches
     layers:
