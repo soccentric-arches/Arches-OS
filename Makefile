@@ -13,7 +13,9 @@ ESDK_IMAGE       ?= arches-esdk:latest
 KAS_VERSION      ?= 4.5
 
 # Yocto image recipe built by build / sdk / esdk / rebuild-image targets
-IMAGE_TARGET     ?= arches-image
+IMAGE_TARGET     ?= arches-image-production arches-image-ivv
+# Image that `make swu` packages (arches-image-ivv for an IV&V update).
+SWU_IMAGE        ?= arches-image-production
 
 # OTA package version (overridable: make swu SWU_VERSION=1.2.3)
 # Frozen with ':=' so the value is computed once per invocation. A recursive
@@ -270,13 +272,13 @@ check-board: ## Validate BOARD and derive its MACHINE
 ## Build the Yocto image for the selected BOARD (default target)
 build: ensure-image kas-container-script check-board ## Build and deploy the selected image
 	@mkdir -p $(BUILD_DIR) $(DL_DIR) $(SSTATE_DIR)
-	$(KAS_RUN) build $(KAS_CONFIG)
+	$(KAS_RUN) build $(KAS_CONFIG) $(foreach t,$(IMAGE_TARGET),--target $(t))
 	@$(MAKE) --no-print-directory deploy-images DEPLOY_TS=$(DEPLOY_TS)
 
 ## Clean sstate for the image recipe then rebuild (use after adding packages)
 rebuild-image: ensure-image kas-container-script check-board ## Clear image sstate, rebuild, and deploy
 	$(KAS_RUN) shell $(KAS_CONFIG) -c "bitbake -c cleansstate $(IMAGE_TARGET)"
-	$(KAS_RUN) build $(KAS_CONFIG)
+	$(KAS_RUN) build $(KAS_CONFIG) $(foreach t,$(IMAGE_TARGET),--target $(t))
 	@$(MAKE) --no-print-directory deploy-images DEPLOY_TS=$(DEPLOY_TS)
 
 ## Build image+sdk+esdk for every board, continuing past failures, and emit
@@ -311,7 +313,7 @@ swu: check-board ## Build and deploy an OTA package
 	    exit 1; \
 	fi
 	$(eval ROOTFS := $(shell find $(BUILD_DIR)/tmp/deploy/images/$(MACHINE) \
-	    -name "arches-image-$(MACHINE)*.rootfs.ext4" \
+	    -name "$(SWU_IMAGE)-$(MACHINE)*.rootfs.ext4" \
 	    -o -name "core-image-base-$(MACHINE)*.rootfs.ext4" 2>/dev/null \
 	    | sort -V | tail -1))
 	@test -n "$(ROOTFS)" || \

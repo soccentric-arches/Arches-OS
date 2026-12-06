@@ -7,11 +7,12 @@ header:
     - kas/repos/meta-swupdate.yaml
     - kas/repos/meta-rust-bin.yaml
     - kas/repos/meta-virtualization.yaml
-    - kas/repos/instrumentation.yaml
     - kas/repos/meta-arches.yaml
 
 distro: poky
-target: arches-image
+target:
+  - arches-image-production
+  - arches-image-ivv
 
 local_conf_header:
   base: |
