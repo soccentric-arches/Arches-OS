@@ -42,3 +42,12 @@ No manual verification is implied by checked-in logs or scripts.
 ## Validation Commands
 
 Use the repository Makefile, `scripts/build-all.sh`, or `kas-container` with the required Yocto host dependencies. Clean-image and target validation remain outstanding.
+
+## License
+
+Dual licensed.
+
+- **AGPL-3.0-only:** free for personal use, education, research and prototyping. You can also ship it if you publish your source as the [AGPL](LICENSE) requires.
+- **Production license:** for products that keep their source closed, contact info@soccentric.com.
+
+Third-party code in this repository keeps its own license.
