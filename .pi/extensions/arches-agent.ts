@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Arches Agent — pi extension for the SiliconCentric Arches project.
+ * Arches Agent — pi extension for the SOCCENTRIC Arches project.
  *
  * Provides custom tools and event handlers derived from the project's
  * .claude/ agent procedures, skills, commands, and validation contract.
